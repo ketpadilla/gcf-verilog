@@ -10,13 +10,13 @@
 
 /**
  * @file controller_tb.v
- * @brief Testbench for the LCM controller FSM.
+ * @brief Testbench for the GCF controller FSM.
  *
  * This testbench verifies:
  *  - Reset and idle behavior
  *  - Start-triggered loading sequence
- *  - X update when lt=1
- *  - Y update when gt=1
+ *  - X update when gt=1
+ *  - Y update when lt=1
  *  - Done assertion when eq=1
  */
 
@@ -99,23 +99,24 @@ module controller_tb;
         else
             $display("[FAIL] Test 3: LOAD_B outputs incorrect");
 
-        // COMPARE sees lt=1, so next state should update X
-        lt = 1; gt = 0; eq = 0;
-        #10;
-
-        #10;
-        if (ldX && selX)
-            $display("[PASS] Test 4: UPDATE_X asserts ldX with selX=1");
-        else
-            $display("[FAIL] Test 4: UPDATE_X outputs incorrect");
-
-        // Back to COMPARE, now gt=1, so update Y
+        // For GCF: gt=1 means X > Y, so update X = X - Y
         lt = 0; gt = 1; eq = 0;
         #10;
 
         #10;
+        if (ldX && selX)
+            $display("[PASS] Test 4: UPDATE_X asserts ldX with selX=1 when gt=1");
+        else
+            $display("[FAIL] Test 4: UPDATE_X outputs incorrect");
+
+        // Back to COMPARE.
+        // For GCF: lt=1 means X < Y, so update Y = Y - X
+        lt = 1; gt = 0; eq = 0;
+        #10;
+
+        #10;
         if (ldY && selY)
-            $display("[PASS] Test 5: UPDATE_Y asserts ldY with selY=1");
+            $display("[PASS] Test 5: UPDATE_Y asserts ldY with selY=1 when lt=1");
         else
             $display("[FAIL] Test 5: UPDATE_Y outputs incorrect");
 

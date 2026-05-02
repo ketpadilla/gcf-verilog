@@ -1,23 +1,23 @@
 // src/controller.v
 //
-// LCM Controller FSM Module
+// GCF Controller FSM Module
 //
 // Function:
-//   Controls datapath loading and update operations for LCM computation.
+//   Controls datapath loading and subtraction update operations for GCF computation.
 
 
 /**
  * @file controller.v
- * @brief FSM controller for iterative LCM computation.
+ * @brief FSM controller for iterative GCF computation.
  *
  * FSM Flow:
- *  IDLE    -> wait for start
- *  LOAD_A  -> load A and initialize X
- *  LOAD_B  -> load B and initialize Y
- *  COMPARE -> check X and Y flags
- *  UPDATE_X -> if X < Y, X = X + A
- *  UPDATE_Y -> if X > Y, Y = Y + B
- *  DONE    -> assert done when X == Y
+ *  IDLE     -> wait for start
+ *  LOAD_A   -> load A and initialize X
+ *  LOAD_B   -> load B and initialize Y
+ *  COMPARE  -> check X and Y flags
+ *  UPDATE_X -> if X > Y, X = X - Y
+ *  UPDATE_Y -> if X < Y, Y = Y - X
+ *  DONE     -> assert done when X == Y
  */
 
 `timescale 1ns / 1ps
@@ -53,7 +53,6 @@ module controller (
     reg [2:0] state;
     reg [2:0] next_state;
 
-    // State register
     always @(posedge clk or posedge rst) begin
         if (rst)
             state <= IDLE;
@@ -61,7 +60,6 @@ module controller (
             state <= next_state;
     end
 
-    // Next-state logic
     always @(*) begin
         case (state)
             IDLE:
@@ -79,9 +77,9 @@ module controller (
             COMPARE:
                 if (eq)
                     next_state = DONE;
-                else if (lt)
-                    next_state = UPDATE_X;
                 else if (gt)
+                    next_state = UPDATE_X;
+                else if (lt)
                     next_state = UPDATE_Y;
                 else
                     next_state = COMPARE;
@@ -103,7 +101,6 @@ module controller (
         endcase
     end
 
-    // Output logic
     always @(*) begin
         ldA  = 0;
         ldB  = 0;
