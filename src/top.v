@@ -1,15 +1,15 @@
 // src/top.v
 //
-// Top-Level LCM CPU Module
+// Top-Level GCF CPU Module
 //
 // Function:
-//   Integrates the controller FSM and datapath to compute the Least Common Multiple.
+//   Integrates the controller FSM and datapath to compute the Greatest Common Factor.
 //   Uses a shared data input bus to load operands A and B sequentially.
 
 
 /**
  * @file top.v
- * @brief Top-level module for the LCM CPU.
+ * @brief Top-level module for the GCF CPU.
  *
  * This module connects:
  *  - controller.v: FSM control unit
@@ -22,8 +22,8 @@
  *  4. Controller loads B and initializes Y
  *
  * Computation:
- *  - If X < Y, update X = X + A
- *  - If X > Y, update Y = Y + B
+ *  - If X > Y, update X = X - Y
+ *  - If X < Y, update Y = Y - X
  *  - If X == Y, assert done and output result
  */
 
