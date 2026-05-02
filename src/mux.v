@@ -5,14 +5,14 @@
 // Function:
 //   Selects one of two 16-bit inputs based on a 1-bit select signal.
 //
-// Used in LCM Datapath For:
+// Used in GCF Datapath For:
 //   - Selecting initial load values
 //   - Selecting feedback values from the adder
 
 
 /**
  * @file mux.v
- * @brief 16-bit 2-to-1 multiplexer for LCM datapath input selection.
+ * @brief 16-bit 2-to-1 multiplexer for GCF datapath input selection.
  *
  * This module selects between two 16-bit input values based on the select signal.
  *

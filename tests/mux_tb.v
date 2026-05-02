@@ -17,7 +17,7 @@
  *  - Correct output selection when sel = 1
  *  - Input changes propagate correctly based on select state
  *
- * The mux is used in the LCM datapath to select between initial load values
+ * The mux is used in the GCF datapath to select between initial load values
  * and feedback arithmetic results.
  */
 

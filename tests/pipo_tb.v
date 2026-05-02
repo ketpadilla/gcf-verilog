@@ -17,7 +17,7 @@
  *  - Register retains value when load=0
  *  - Multiple sequential loads function correctly
  *
- * The PIPO register is used in the LCM datapath for operand and state storage.
+ * The PIPO register is used in the GCF datapath for operand and state storage.
  */
 
 `timescale 1ns / 1ps

@@ -5,7 +5,7 @@
 // Function:
 //   Compares two 16-bit unsigned inputs and generates relational flags.
 //
-// Used in LCM Datapath For:
+// Used in GCF Datapath For:
 //   - Checking if X < Y
 //   - Checking if X > Y
 //   - Checking if X == Y
@@ -13,7 +13,7 @@
 
 /**
  * @file compare.v
- * @brief 16-bit unsigned comparator for LCM datapath control flags.
+ * @brief 16-bit unsigned comparator for GCF datapath control flags.
  *
  * This module compares two 16-bit operands and produces three condition flags:
  *  - lt: asserted when in1 is less than in2
@@ -21,7 +21,7 @@
  *  - eq: asserted when in1 is equal to in2
  *
  * These flags are used by the controller FSM to determine whether to update
- * the X register, update the Y register, or finish the LCM computation.
+ * the X register, update the Y register, or finish the GCF computation.
  *
  * Example Decisions:
  *   if X < Y: update X

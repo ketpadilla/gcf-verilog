@@ -18,10 +18,10 @@
  *  - Equality flag generation
  *  - Mutual exclusivity of comparator outputs
  *
- * The comparator is used in the LCM datapath/controller interface to determine:
+ * The comparator is used in the GCF datapath/controller interface to determine:
  *   - Whether X should be incremented
  *   - Whether Y should be incremented
- *   - Whether the LCM has been reached
+ *   - Whether the GCF has been reached
  */
 
 `timescale 1ns / 1ps

@@ -6,7 +6,7 @@
 //   Stores 16-bit input data on the rising edge of the clock
 //   when load is asserted.
 //
-// Used in LCM Datapath For:
+// Used in GCF Datapath For:
 //   - Register A storage
 //   - Register B storage
 //   - Running multiple X storage
@@ -15,7 +15,7 @@
 
 /**
  * @file pipo.v
- * @brief 16-bit load-enabled register for LCM datapath storage.
+ * @brief 16-bit load-enabled register for GCF datapath storage.
  *
  * This module stores a 16-bit input value into an internal register
  * on the rising edge of the clock when load is asserted.
