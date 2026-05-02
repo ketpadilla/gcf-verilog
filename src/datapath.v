@@ -1,33 +1,33 @@
 // src/datapath.v
 //
-// LCM Datapath Module
+// GCF Datapath Module
 //
 // Function:
-//   Stores operands A and B, maintains running multiples X and Y,
-//   performs addition updates, and generates comparison flags.
+//   Stores operands as running values X and Y,
+//   performs subtraction updates, and generates comparison flags.
 //
 // Used by Controller For:
 //   - Loading initial operands
-//   - Updating X when X < Y
-//   - Updating Y when X > Y
+//   - Updating X when X > Y
+//   - Updating Y when X < Y
 //   - Detecting completion when X == Y
 
 
 /**
  * @file datapath.v
- * @brief Datapath for iterative LCM computation using ADD and CMP.
+ * @brief Datapath for iterative GCF computation using SUB and CMP.
  *
- * This module contains the main arithmetic and storage hardware for the LCM CPU.
+ * This module contains the main arithmetic and storage hardware for the GCF CPU.
  *
  * Internal Registers:
- *  - A: original first operand
- *  - B: original second operand
- *  - X: running multiple of A
- *  - Y: running multiple of B
+ *  - A: original first operand, retained for debug/visibility
+ *  - B: original second operand, retained for debug/visibility
+ *  - X: running value initialized from A
+ *  - Y: running value initialized from B
  *
  * Arithmetic Operations:
- *  - X_next = X + A
- *  - Y_next = Y + B
+ *  - X_next = X - Y
+ *  - Y_next = Y - X
  *
  * Comparator Flags:
  *  - lt: asserted when X < Y
@@ -66,13 +66,13 @@ module datapath (
     output [15:0] Yout
 );
 
-    wire [15:0] x_add_out;
-    wire [15:0] y_add_out;
+    wire [15:0] x_sub_out;
+    wire [15:0] y_sub_out;
 
     wire [15:0] x_mux_out;
     wire [15:0] y_mux_out;
 
-    // A and B store the original operands.
+    // A and B store the original operands for visibility/debugging.
     pipo A_reg (
         .data_in(data_in),
         .load(ldA),
@@ -87,39 +87,40 @@ module datapath (
         .data_out(Bout)
     );
 
-    // Adders generate the next running multiples.
-    adder X_adder (
+    // Subtractors generate the next running values.
+    // Used only when the controller selects the valid update direction.
+    subtractor X_subtractor (
         .in1(Xout),
-        .in2(Aout),
-        .out(x_add_out)
+        .in2(Yout),
+        .out(x_sub_out)
     );
 
-    adder Y_adder (
+    subtractor Y_subtractor (
         .in1(Yout),
-        .in2(Bout),
-        .out(y_add_out)
+        .in2(Xout),
+        .out(y_sub_out)
     );
 
     // MUX selection:
     // selX = 0 -> load initial data_in into X
-    // selX = 1 -> load X + A into X
+    // selX = 1 -> load X - Y into X
     mux X_mux (
         .in0(data_in),
-        .in1(x_add_out),
+        .in1(x_sub_out),
         .sel(selX),
         .out(x_mux_out)
     );
 
     // selY = 0 -> load initial data_in into Y
-    // selY = 1 -> load Y + B into Y
+    // selY = 1 -> load Y - X into Y
     mux Y_mux (
         .in0(data_in),
-        .in1(y_add_out),
+        .in1(y_sub_out),
         .sel(selY),
         .out(y_mux_out)
     );
 
-    // X and Y store the running multiples.
+    // X and Y store the running GCF values.
     pipo X_reg (
         .data_in(x_mux_out),
         .load(ldX),
@@ -134,7 +135,7 @@ module datapath (
         .data_out(Yout)
     );
 
-    // Compare current running multiples.
+    // Compare current running values.
     compare cmp_unit (
         .in1(Xout),
         .in2(Yout),
@@ -143,7 +144,7 @@ module datapath (
         .eq(eq)
     );
 
-    // When eq=1, Xout and Yout are equal, so either can be the LCM.
+    // When eq=1, Xout and Yout are equal, so either can be the GCF.
     assign result = Xout;
 
 endmodule
